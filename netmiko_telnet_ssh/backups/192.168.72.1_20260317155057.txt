@@ -1,0 +1,394 @@
+===== 华为设备 192.168.72.1 执行结果 =====
+执行时间：2026-03-17 15:50:57
+============================================================
+
+===== display current-configuration 结果=====
+2026-03-17 15:47:39.650 
+!Software Version V600R007C20SPC600
+#
+sysname USG6300E
+#
+ l2tp domain suffix-separator @
+#
+vlan batch 71 to 75
+#
+authentication-profile name portal_authen_default
+#
+ undo factory-configuration prohibit
+#
+undo telnet ipv6 server enable
+#
+clock timezone UTC add 00:00:00
+#
+ firewall packet-filter basic-protocol enable
+#
+ update schedule location-sdb weekly Sun 01:23
+#
+ firewall defend action discard
+#
+ undo log type traffic enable
+ log type syslog enable
+ log type policy enable
+#
+ undo dataflow enable
+#
+ undo sa force-detection enable
+#
+ banner enable
+#
+ user-manage web-authentication security port 8887
+ undo privacy-statement english
+ undo privacy-statement chinese
+page-setting
+ user-manage security version tlsv1.2
+password-policy
+ level high
+#
+ firewall ipv6 statistics system enable
+#
+ firewall ids authentication type aes256
+#
+ web-manager security version tlsv1.2
+ web-manager enable
+ web-manager security enable
+ undo web-manager config-guide enable
+#
+firewall dataplane to manageplane application-apperceive default-action drop
+#
+update schedule ips-sdb daily 23:41
+update schedule av-sdb daily 23:41
+update schedule sa-sdb daily 23:41
+update schedule ip-reputation daily 23:41
+update schedule cnc daily 23:41
+update schedule file-reputation daily 23:41
+update schedule ext-url-sdb daily 23:41
+#
+ disk-usage alarm threshold 95 
+#
+ip vpn-instance default
+ ipv4-family
+#
+ip address-set Backup_clients type object
+ address 0 range 192.168.74.2 192.168.74.20
+#
+ time-range worktime
+  period-range 08:00:00 to 18:00:00 working-day   
+#
+ike proposal default
+ encryption-algorithm aes-256 aes-192 aes-128 
+ dh group14 
+ authentication-algorithm sha2-512 sha2-384 sha2-256 
+ authentication-method pre-share
+ integrity-algorithm hmac-sha2-256 
+ prf hmac-sha2-256 
+#
+web-auth-server default
+ port 50100
+#
+portal-access-profile name default
+#
+aaa
+ authentication-scheme admin_ad
+ authentication-scheme admin_ad_local
+ authentication-scheme admin_hwtacacs
+ authentication-scheme admin_hwtacacs_local
+ authentication-scheme admin_ldap
+ authentication-scheme admin_ldap_local
+ authentication-scheme admin_local
+ authentication-scheme admin_radius
+ authentication-scheme admin_radius_local
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default
+  service-type internetaccess ssl-vpn l2tp ike dot1x
+  internet-access mode password
+  reference user current-domain
+ manager-user lyq 
+  password cipher $1a$--m&%`I]"9$h%U=$:kf<Xgz3SY*5^$#`MGP*N0.<A`bK#DGDAC$$
+  service-type web telnet 
+  level 15 
+  authentication-scheme admin_local 
+
+ role system-admin
+ role device-admin
+ role device-admin(monitor)
+ role audit-admin
+ bind manager-user lyq role system-admin
+#
+interface Vlanif71
+ ip address 192.168.71.2 255.255.255.0
+ alias vlanif71
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+ service-manage telnet permit
+#
+interface Vlanif72
+ ip address 192.168.72.1 255.255.255.0
+ alias vlanif72
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+ service-manage telnet permit
+#
+interface Vlanif73
+ ip address 192.168.73.1 255.255.255.0
+ alias vlanif73
+ service-manage http permit
+ service-manage https permit
+#
+interface Vlanif74
+ ip address 192.168.74.1 255.255.255.0
+ alias vlanif74
+ service-manage https permit
+ service-manage ping permit
+#
+interface MEth0/0/0
+ undo shutdown
+ ip binding vpn-instance default
+ ip address 192.168.0.1 255.255.255.0
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+#
+interface Eth-Trunk0
+ portswitch
+ port link-type access
+ port default vlan 71
+ alias eth-trunk10
+#
+interface Eth-Trunk1
+ portswitch
+ port link-type trunk
+ undo port trunk allow-pass vlan 1
+ port trunk allow-pass vlan 72 to 75
+ alias eth-trunk20
+#
+l2tp-group default-lns
+#
+interface GigabitEthernet0/0/0
+ undo shutdown
+#
+interface GigabitEthernet0/0/1
+ undo shutdown
+#
+interface GigabitEthernet0/0/2
+ undo shutdown
+#
+interface GigabitEthernet0/0/3
+ undo shutdown
+#
+interface GigabitEthernet0/0/4
+ undo shutdown
+#
+interface GigabitEthernet0/0/5
+ undo shutdown
+#
+interface GigabitEthernet0/0/6
+ undo shutdown
+#
+interface GigabitEthernet0/0/7
+ undo shutdown
+#
+interface WAN0/0/0
+ undo shutdown
+ eth-trunk 0
+#
+interface WAN0/0/1
+ undo shutdown
+ eth-trunk 0
+#
+interface XGigabitEthernet0/0/0
+ undo shutdown
+ eth-trunk 1
+#
+interface XGigabitEthernet0/0/1
+ undo shutdown
+ eth-trunk 1
+#
+interface Virtual-if0
+#
+interface NULL0
+#
+firewall zone local
+ set priority 100
+#
+firewall zone trust
+ set priority 85
+ add interface MEth0/0/0
+ add interface Vlanif72
+#
+firewall zone untrust
+ set priority 5
+ add interface Vlanif71
+#
+firewall zone dmz
+ set priority 50
+#
+firewall zone name WSD id 4
+ set priority 88
+ add interface Vlanif73
+#
+firewall zone name backup id 5
+ set priority 86
+ add interface Vlanif74
+#
+api
+ security version tlsv1.2
+#
+undo icmp name timestamp-request receive
+undo icmp name timestamp-reply receive
+undo icmp type 17 code 0 receive
+undo icmp type 18 code 0 receive
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.71.1
+#
+undo ssh server compatible-ssh1x enable
+ssh server cipher aes256_ctr aes128_ctr
+ssh server hmac sha2_256
+ssh server key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh client cipher aes256_ctr aes128_ctr
+ssh client hmac sha2_256
+ssh client key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh server dh-exchange min-len 3072
+ssh server publickey ecc
+#
+firewall detect ftp
+#
+ v-gateway ssl-renegotiation-attack defend enable
+ undo v-gateway ssl weak-encryption enable
+#
+user-interface con 0
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound telnet
+user-interface vty 16 20
+#
+pki realm default
+#
+sa
+#
+location
+#
+multi-interface
+ mode proportion-of-weight
+#
+right-manager server-group
+#
+IoT
+#
+network-scan
+ network-scan timeout per-asset 300
+ network-scan timeout entire-scan 23
+ conflict-resolve override
+#
+ztna
+#
+device-classification
+ device-group pc
+ device-group mobile-terminal
+ device-group undefined-group
+#
+user-manage single-sign-on ad
+user-manage single-sign-on tsm
+user-manage single-sign-on radius
+user-manage auto-sync online-user
+user-manage server-sync tsm
+#
+security-policy
+ rule name NTP-server-shangwang
+  source-zone backup
+  destination-zone untrust
+  source-address 192.168.74.111 mask 255.255.255.255
+  action permit
+ rule name shangwang
+  source-zone WSD
+  destination-zone untrust
+  action permit
+ rule name IT_OT_WSDserver
+  source-zone untrust
+  destination-zone WSD
+  destination-address 192.168.73.10 mask 255.255.255.255
+  destination-address 192.168.73.11 mask 255.255.255.255
+  service https
+  action permit
+ rule name IT_OT_WSDserver3389
+  source-zone untrust
+  destination-zone WSD
+  source-address 192.168.56.173 mask 255.255.255.255
+  destination-address 192.168.73.11 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 3389
+  action permit
+ rule name SW_Manage_permit
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.72.0 mask 255.255.255.0
+  action permit
+ rule name permit_local_all
+  source-zone local
+  action permit
+ rule name MYbackup_CZbackup_permit
+  source-zone untrust
+  destination-zone backup
+  source-address 192.168.20.165 mask 255.255.255.255
+  destination-address 192.168.74.101 mask 255.255.255.255
+  destination-address address-set Backup_clients
+  action permit
+ rule name CZbackup_MYbackup_permit
+  source-zone backup
+  destination-zone untrust
+  destination-address 192.168.20.165 mask 255.255.255.255
+  action permit
+ rule name OTbackup_ITnas_permit
+  source-zone backup
+  destination-zone untrust
+  source-address 192.168.74.0 mask 255.255.255.0
+  destination-address 192.168.57.222 mask 255.255.255.255
+  action permit
+ rule name untrust_backup_itsslvpn_permit
+  source-zone untrust
+  destination-zone backup
+  source-address 192.168.58.0 mask 255.255.255.0
+  source-address 192.168.59.0 mask 255.255.255.0
+  destination-address 192.168.74.0 mask 255.255.255.0
+  action permit
+ rule name untrust_backup_admin_permit
+  source-zone untrust
+  destination-zone backup
+  source-address 192.168.56.173 mask 255.255.255.255
+  destination-address 192.168.74.100 mask 255.255.255.255
+  destination-address 192.168.74.101 mask 255.255.255.255
+  destination-address 192.168.74.102 mask 255.255.255.255
+  destination-address 192.168.74.103 mask 255.255.255.255
+  destination-address 192.168.74.104 mask 255.255.255.255
+  destination-address 192.168.74.111 mask 255.255.255.255
+  action permit
+#
+auth-policy
+#
+traffic-policy
+#
+policy-based-route
+#
+nat-policy
+#
+proxy-policy
+#
+quota-policy
+#
+pcp-policy
+#
+dns-transparent-policy
+ mode based-on-multi-interface
+#
+rightm-policy
+#
+decryption-policy
+#
+flow-probe-policy
+#
+mac-access-profile name mac_access_profile
+#
+return
+

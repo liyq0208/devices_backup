@@ -1,0 +1,199 @@
+===== 华为设备 192.168.58.203 执行结果 =====
+执行时间：2026-03-17 15:50:54
+============================================================
+
+===== display current-configuration 结果=====
+!Software Version V200R021C00SPC600
+#
+sysname huiyishi
+#
+dns resolve
+dns server 202.99.160.68
+dns server 202.99.166.4
+#
+vlan batch 56 58 to 60 62
+#
+authentication-profile name default_authen_profile
+authentication-profile name dot1x_authen_profile
+authentication-profile name dot1xmac_authen_profile
+authentication-profile name mac_authen_profile
+authentication-profile name multi_authen_profile
+authentication-profile name portal_authen_profile
+#
+telnet server enable
+telnet server-source -i Vlanif58
+#
+http server-source all-interface
+#
+clock timezone BeiJing add 08:00:00
+#
+dhcp enable
+#
+dhcp snooping enable ipv4
+#
+diffserv domain default
+#
+radius-server template default
+#
+pki realm default
+ certificate-check none
+#
+acl number 4000
+ rule 0 deny source-mac c4e1-a1bd-5f43
+ rule 5 deny source-mac c4e1-a1bd-5f44
+acl number 4001
+ rule 5 deny l2-protocol arp source-mac 3c06-a7bd-a220
+ rule 6 deny l2-protocol ip source-mac 3c06-a7bd-a220
+ rule 10 permit
+#
+traffic classifier tc1 operator or
+ if-match acl 4000
+#
+traffic behavior tb1
+ deny
+#
+traffic policy tp1 match-order config
+ classifier tc1 behavior tb1
+#
+free-rule-template name default_free_rule
+#
+portal-access-profile name portal_access_profile
+#
+vlan 1
+ dhcp snooping enable
+ dhcp snooping trusted interface GigabitEthernet0/0/1
+vlan 56
+ dhcp snooping enable
+ dhcp snooping trusted interface GigabitEthernet0/0/1
+#
+aaa
+ authentication-scheme default
+  authentication-mode local
+ authentication-scheme radius
+  authentication-mode radius
+ authorization-scheme default
+  authorization-mode local
+ accounting-scheme default
+  accounting-mode none
+ local-aaa-user password policy administrator
+  password history record number 0
+  password expire 0
+ domain default
+  authentication-scheme default
+  accounting-scheme default
+  radius-server default
+ domain default_admin
+  authentication-scheme default
+  accounting-scheme default
+ local-user admin password irreversible-cipher $1c$T8k4V]4%`E$N:3uI5^2g-w!P`=%xe4/FGX0PK3^dWYu;UPb)ckD$
+ local-user admin privilege level 15
+ local-user admin service-type telnet terminal ssh http
+#
+ntp-service server disable
+ntp-service ipv6 server disable
+ntp-service sync-interval 200
+ntp-service unicast-server 192.168.58.1
+#
+interface Vlanif1
+ ip address 192.168.1.224 255.255.255.0
+#
+interface Vlanif58
+ ip address 192.168.58.203 255.255.255.0
+#
+interface GigabitEthernet0/0/1
+ description shangliankou
+ port link-type trunk
+ port trunk allow-pass vlan 2 to 4094
+ arp trust source 192.168.1.1
+ arp trust source 192.168.56.1
+#
+interface GigabitEthernet0/0/2
+ description zhuomian
+ port link-type access
+ port default vlan 56
+#
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk pvid vlan 58
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/4
+ description to_shiyan
+ port link-type trunk
+ port trunk pvid vlan 58
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/5
+ port link-type trunk
+ port trunk pvid vlan 58
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/6
+ port link-type trunk
+ port trunk pvid vlan 58
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/7
+ port link-type access
+ port default vlan 56
+#
+interface GigabitEthernet0/0/8
+ port link-type trunk
+ port trunk pvid vlan 58
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface NULL0
+#
+undo icmp name timestamp-request receive
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.58.1
+#
+snmp-agent
+snmp-agent local-engineid 8000DDED033CC786A20D31
+snmp-agent community read cipher %^%#9LWEU>H=aS48xh'YC:[WL=*#-4h>`~0-Is!U1\#/lB;@6b=#fXJsGcC5\[332mJ\9%r(jTfl4TONgbM7%^%#
+snmp-agent sys-info version v2c
+undo snmp-agent sys-info version v3
+undo snmp-agent protocol source-status all-interface
+snmp-agent protocol source-interface Vlanif58
+undo snmp-agent protocol source-status ipv6 all-interface
+#
+stelnet server enable
+ssh user admin
+ssh user admin authentication-type password
+ssh user admin service-type stelnet
+ssh server-source -i Vlanif1
+ssh server cipher aes256_ctr aes128_ctr
+ssh server hmac sha2_256
+ssh server key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh client cipher aes256_ctr aes128_ctr
+ssh client hmac sha2_256
+ssh client key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh server dh-exchange min-len 2048
+#
+mac-address blackhole c4e1-a1bd-5f43 vlan 1
+#
+user-interface con 0
+ authentication-mode password
+ set authentication password cipher $1a$5^%UReG^HF$9DjPDuG*KY^+EVH4T%^$5}|gFa#cT']SIO/>}yy1$
+user-interface vty 0 4
+ authentication-mode aaa
+ user privilege level 15
+ protocol inbound all
+user-interface vty 16 20
+#
+dot1x-access-profile name dot1x_access_profile
+#
+mac-access-profile name mac_access_profile
+#
+ops
+#
+return
+

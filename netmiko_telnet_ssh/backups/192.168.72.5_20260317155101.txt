@@ -1,0 +1,170 @@
+===== 华为设备 192.168.72.5 执行结果 =====
+执行时间：2026-03-17 15:51:01
+============================================================
+
+===== display current-configuration 结果=====
+!Software Version V200R022C00SPC500
+#
+sysname C03_OTSW
+#
+vlan batch 72 74 741
+#
+authentication-profile name default_authen_profile
+authentication-profile name dot1x_authen_profile
+authentication-profile name dot1xmac_authen_profile
+authentication-profile name mac_authen_profile
+authentication-profile name multi_authen_profile
+authentication-profile name portal_authen_profile
+#
+telnet server enable
+telnet server-source -i Vlanif72
+#
+radius-server template default
+#
+pki realm default
+ certificate-check none
+#
+free-rule-template name default_free_rule
+#
+portal-access-profile name portal_access_profile
+#
+vlan 74
+ mux-vlan
+ subordinate separate 741
+#
+aaa
+ authentication-scheme default
+  authentication-mode local
+ authentication-scheme radius
+  authentication-mode radius
+ authorization-scheme default
+  authorization-mode local
+ accounting-scheme default
+  accounting-mode none
+ local-aaa-user password policy administrator
+  password history record number 0
+  password expire 0
+ domain default
+  authentication-scheme radius
+  accounting-scheme default
+  radius-server default
+ domain default_admin
+  authentication-scheme default
+  accounting-scheme default
+ local-user admin password irreversible-cipher $1c$Mm[lGr|nJ@$C]fr(QhM7&l6d};RYh(Z$}|W8bBzAO89eo1HR>9U$
+ local-user admin privilege level 15
+ local-user admin service-type telnet http
+#
+interface Vlanif1
+#
+interface Vlanif72
+ ip address 192.168.72.5 255.255.255.0
+#
+interface Eth-Trunk10
+ port link-type trunk
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 741
+ port mux-vlan enable vlan 741
+#
+interface GigabitEthernet0/0/2
+#
+interface GigabitEthernet0/0/3
+#
+interface GigabitEthernet0/0/4
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+#
+interface GigabitEthernet0/0/24
+#
+interface GigabitEthernet0/0/25
+#
+interface GigabitEthernet0/0/26
+#
+interface GigabitEthernet0/0/27
+ eth-trunk 10
+#
+interface GigabitEthernet0/0/28
+ eth-trunk 10
+#
+interface NULL0
+#
+undo icmp name timestamp-request receive
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.72.1
+#
+snmp-agent
+snmp-agent local-engineid 8000DDED033CC7869135C0
+snmp-agent community write cipher %^%#[$+$$j"McT\e&EEhs95&[-N0'gr(y%-zd|*,dZAQyin$.ub40W'+V6#F$Ul#j(za8)gY@4B)[@UQaJKJ%^%# mib-view allextrmon
+snmp-agent sys-info version v2c v3
+snmp-agent mib-view included allextrmon iso
+snmp-agent mib-view excluded allextrmon rmon
+undo snmp-agent protocol source-status all-interface
+snmp-agent protocol source-interface Vlanif72
+undo snmp-agent protocol source-status ipv6 all-interface
+#
+ssh server cipher aes256_ctr aes128_ctr
+ssh server hmac sha2_256
+ssh server key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh client cipher aes256_ctr aes128_ctr
+ssh client hmac sha2_256
+ssh client key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh server dh-exchange min-len 2048
+ssh server publickey rsa_sha2_512 rsa_sha2_256
+#
+user-interface con 0
+ authentication-mode password
+ set authentication password cipher $1a$|3RKGA\}DA$DcLw1yj~@:go^^~37|*7lT1Z*|o@p(0%,c>F*{r*$
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound telnet
+user-interface vty 16 20
+#
+dot1x-access-profile name dot1x_access_profile
+#
+mac-access-profile name mac_access_profile
+#
+ops
+#
+remote-unit
+#
+return
+

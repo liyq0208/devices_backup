@@ -1,0 +1,1666 @@
+===== 华为设备 192.168.58.1 执行结果 =====
+执行时间：2026-03-17 15:50:53
+============================================================
+
+===== display current-configuration 结果=====
+2026-03-17 15:50:50.794 +08:00
+!Software Version V600R007C20SPC600
+#
+sysname USG6300E
+#
+ l2tp enable
+ l2tp domain suffix-separator @
+ l2tp idle-timeout 1800
+#
+info-center loghost source Vlanif56
+info-center loghost 192.168.56.196 language Chinese
+#
+vlan batch 56 to 71
+#
+authentication-profile name portal_authen_default
+#
+ undo factory-configuration prohibit
+#
+undo telnet ipv6 server enable
+#
+clock timezone Beijing add 08:00:00
+#
+ firewall packet-filter basic-protocol enable
+#
+ update schedule location-sdb weekly Sun 07:05
+#
+ firewall defend port-scan enable
+ firewall defend ip-sweep enable
+ firewall defend teardrop enable
+ firewall defend time-stamp enable
+ firewall defend route-record enable
+ firewall defend source-route enable
+ firewall defend ip-fragment enable
+ firewall defend tcp-flag enable
+ firewall defend winnuke enable
+ firewall defend fraggle enable
+ firewall defend tracert enable
+ firewall defend icmp-unreachable enable
+ firewall defend icmp-redirect enable
+ firewall defend large-icmp enable
+ firewall defend ping-of-death enable
+ firewall defend smurf enable
+ firewall defend land enable
+ firewall defend ip-spoofing enable
+ firewall defend action alert
+#
+ undo log type traffic enable
+ log type syslog enable
+ log type policy enable
+#
+ undo dataflow enable
+#
+ undo sa force-detection enable
+#
+ banner enable
+#
+ user-manage web-authentication security port 8887
+ undo privacy-statement english
+ undo privacy-statement chinese
+page-setting
+ user-manage security version tlsv1.2
+password-policy
+ level high
+#
+ firewall ipv6 statistics system enable
+#
+ firewall ids authentication type aes256
+#
+ firewall tcp-mss 1200
+#
+ web-manager security version tlsv1.2
+ web-manager enable
+ web-manager security enable
+ undo web-manager config-guide enable
+#
+firewall dataplane to manageplane application-apperceive default-action drop
+#
+dns resolve 
+dns server 114.114.114.114 
+dns proxy enable
+#
+dhcp enable
+#
+update schedule ips-sdb daily 06:18
+update schedule av-sdb daily 06:18
+update schedule sa-sdb daily 06:18
+update schedule ip-reputation daily 06:18
+update schedule cnc daily 06:18
+update schedule file-reputation daily 06:18
+update schedule ext-url-sdb daily 06:18
+#
+ cloud account-name 673005973@qq.com
+#
+ disk-usage alarm threshold 95 
+#
+ip vpn-instance default
+ ipv4-family
+#
+ip-link check enable
+ip-link name liantong1
+ destination 202.99.160.68 interface WAN0/0/0 mode icmp next-hop 221.195.51.97
+ip-link name liantong2
+ destination 221.195.51.97 interface WAN0/0/0 mode icmp next-hop 221.195.51.97
+ip-link name neiwang
+ destination 192.168.1.254 interface Vlanif1 mode icmp next-hop 192.168.1.254
+#
+healthcheck enable
+healthcheck name liantongcheck
+ destination 221.195.51.97 interface WAN0/0/0  next-hop 221.195.51.97 protocol icmp
+#
+ time-range baitian
+  period-range 08:00:00 to 19:00:00 daily   
+ time-range worktime
+  period-range 08:00:00 to 18:00:00 working-day   
+ time-range zaoshang
+  period-range 08:20:00 to 09:30:00 daily   
+#
+acl number 3000
+ rule 5 permit ip source 192.168.58.0 0.0.0.255 destination 192.168.13.0 0.0.0.255 
+ rule 10 permit ip source 192.168.56.0 0.0.1.255 destination 192.168.20.0 0.0.0.255 
+ rule 15 permit ip source 192.168.59.0 0.0.0.255 destination 192.168.20.0 0.0.0.255 
+ rule 20 permit ip source 192.168.56.0 0.0.1.255 destination 192.168.13.0 0.0.0.255 
+ rule 25 permit ip source 192.168.74.0 0.0.0.255 destination 192.168.20.0 0.0.0.255 
+acl number 3001
+ rule 5 permit ip source 192.168.56.0 0.0.7.255 destination 192.168.5.0 0.0.0.255 
+ rule 10 permit ip source 192.168.56.0 0.0.7.255 destination 172.16.1.0 0.0.0.255 
+ rule 15 permit ip source 192.168.56.0 0.0.7.255 destination 10.3.1.0 0.0.0.255 
+acl number 3002
+ rule 5 permit ip source 192.168.58.0 0.0.0.255 destination 192.168.9.0 0.0.0.255 
+acl number 3003
+ description "Acl for 5-Tuple Packet Statistics"
+ rule 0 permit icmp destination 221.195.51.121 0 
+#
+ipsec proposal prop16517154615
+ encapsulation-mode auto
+ esp authentication-algorithm sha2-256 
+ esp encryption-algorithm aes-128 
+ipsec proposal prop12714324616
+ encapsulation-mode auto
+ esp authentication-algorithm sha2-256 
+ esp encryption-algorithm aes-256 
+ipsec proposal prop17692012738
+ esp authentication-algorithm sha2-256 
+ esp encryption-algorithm aes-256 
+#
+ike proposal default
+ encryption-algorithm aes-256 aes-192 aes-128 
+ dh group14 
+ authentication-algorithm sha2-512 sha2-384 sha2-256 
+ authentication-method pre-share
+ integrity-algorithm hmac-sha2-256 
+ prf hmac-sha2-256 
+ike proposal 1
+ encryption-algorithm aes-256 
+ dh group14 
+ authentication-algorithm sha2-256 
+ authentication-method pre-share
+ integrity-algorithm hmac-sha2-256 
+ prf hmac-sha2-256 
+ike proposal 2
+ encryption-algorithm aes-256 
+ dh group14 
+ authentication-algorithm sha2-256 
+ authentication-method pre-share
+ integrity-algorithm hmac-sha2-256 
+ prf hmac-sha2-256 
+ike proposal 3
+ encryption-algorithm aes-128 
+ dh group15 
+ authentication-algorithm sha2-256 
+ authentication-method pre-share
+ integrity-algorithm hmac-sha2-256 
+ prf hmac-sha2-256 
+#
+ike peer ike16517154615
+ undo version 1
+ pre-shared-key %^%#`W!6*|/>!1L3A`C6'9XDQ7R%&q,,h+2J@<*\UFz,%^%#
+ ike-proposal 3
+ local-id-type ip ip-configurable
+ remote-id-type ip
+ remote-id 1.94.217.7
+ local-id 221.195.51.121
+ dpd type periodic
+ remote-address 1.94.217.7 
+ rsa encryption-padding oaep
+ rsa signature-padding pss
+ local-id-preference certificate enable
+ ikev2 authentication sign-hash sha2-256
+ike peer ike127143246164
+ exchange-mode auto
+ pre-shared-key %^%#8)j3Nf8Ul1*\&)~Ep$]MfN=o5QH[nO=Fb41.<VX<%^%#
+ ike-proposal 1
+ local-id-type ip ip-configurable
+ remote-id-type none
+ local-id 221.195.51.121
+ dpd type periodic
+ remote-address 124.65.91.90 
+ rsa encryption-padding oaep
+ rsa signature-padding pss
+ local-id-preference certificate enable
+ ikev2 authentication sign-hash sha2-256
+ike peer ike17692012738
+ exchange-mode auto
+ pre-shared-key %^%#*EpuN!Z6B/H_|'C8e"_V.U1LF=RvnG1+tl5}Vs8!%^%#
+ ike-proposal 2
+ local-id-type ip ip-configurable
+ remote-id-type ip
+ remote-id 61.50.115.118
+ local-id 221.195.51.121
+ dpd type periodic
+ remote-address 61.50.115.118 
+ rsa encryption-padding oaep
+ rsa signature-padding pss
+ local-id-preference certificate enable
+ ikev2 authentication sign-hash sha2-256
+#
+ipsec policy ipsec1151449126 1 isakmp
+ security acl 3001
+ ike-peer ike17692012738
+ proposal prop17692012738
+ anti-replay enable
+ tunnel local applied-interface
+ alias ܲ 
+ sa trigger-mode auto
+ sa duration traffic-based 5242880
+ sa duration time-based 3600
+ipsec policy ipsec1151449126 2 isakmp
+ security acl 3002
+ pfs dh-group15
+ ike-peer ike16517154615
+ proposal prop16517154615
+ anti-replay enable
+ tunnel local applied-interface
+ alias to_huaweiyun 
+ sa trigger-mode auto
+ sa duration traffic-based 5242880
+ sa duration time-based 3600
+ipsec policy ipsec1151449126 3 isakmp
+ security acl 3000
+ ike-peer ike127143246164
+ proposal prop12714324616
+ anti-replay enable
+ tunnel local applied-interface
+ alias to_miyun 
+ sa trigger-mode auto
+ sa duration traffic-based 5242880
+ sa duration time-based 3600
+#
+web-auth-server default
+ port 50100
+#
+portal-access-profile name default
+#
+ip pool l2tp
+ section 0 192.168.61.10 192.168.61.20
+ dns-list 114.114.114.114 
+#
+aaa
+ authentication-scheme admin_ad
+ authentication-scheme admin_ad_local
+ authentication-scheme admin_hwtacacs
+ authentication-scheme admin_hwtacacs_local
+ authentication-scheme admin_ldap
+ authentication-scheme admin_ldap_local
+ authentication-scheme admin_local
+ authentication-scheme admin_radius
+ authentication-scheme admin_radius_local
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ service-scheme l2tpSScheme_1683787354869
+  ip-pool l2tp
+ domain default
+  service-type internetaccess ssl-vpn l2tp ike dot1x
+  internet-access mode password
+  reference user current-domain
+ manager-user lyq2 
+  password cipher $1a$g*ZdD_Eyx#$!]Hn&dG[g!Jsn;~|`n>SJOH"/"SULXaF=41;XzO>$
+  service-type web 
+  level 15 
+  authentication-scheme admin_local 
+
+ manager-user lyq 
+  password cipher $1a$R|bb(L2f0>$L&~1;MiAGHS=J"P&09G3[rt}E6eh5J$_}.-yB]q8$
+  service-type web terminal telnet ssh 
+  level 15 
+  authentication-scheme admin_local 
+
+ role system-admin
+ role device-admin
+ role device-admin(monitor)
+ role audit-admin
+ bind manager-user lyq role system-admin
+ bind manager-user lyq2 role device-admin(monitor)
+#
+ntp-service ipv6 server disable
+ntp-service sync-interval 200
+ntp-service unicast-server 203.107.6.88
+#
+interface Vlanif1
+ ip address 192.168.1.1 255.255.255.0
+ alias vlanif1
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+ service-manage ssh permit
+ service-manage snmp permit
+ service-manage telnet permit
+ service-manage netconf permit
+ dhcp server mask 255.255.255.0 
+ dhcp server ip-range 192.168.1.70 192.168.1.208
+ dhcp select interface
+ dhcp server gateway-list 192.168.1.1 
+ dhcp server excluded-ip-address 192.168.1.91 192.168.1.129 
+ dhcp server static-bind ip-address 192.168.1.90 mac-address 3cc7-86a2-0cea 
+ dhcp server static-bind ip-address 192.168.1.181 mac-address 3cc7-86a2-0d18 
+ dhcp server static-bind ip-address 192.168.1.194 mac-address 3cc7-86a2-0d21 
+ dhcp server static-bind ip-address 192.168.1.204 mac-address 3cc7-86a2-0d31 
+ dhcp server dns-list 202.99.160.68 202.99.166.4 
+#
+interface Vlanif56
+ ip address 192.168.56.1 255.255.254.0
+ alias vlanif56
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+ service-manage ssh permit
+ service-manage snmp permit
+ service-manage telnet permit
+ service-manage netconf permit
+ gratuitous-arp send enable interval 5
+ dhcp server mask 255.255.254.0 
+ dhcp server ip-range 192.168.56.2 192.168.57.200
+ dhcp select interface
+ dhcp server gateway-list 192.168.56.1 
+ dhcp server static-bind ip-address 192.168.56.14 mac-address bcf1-71e3-f3dc 
+ dhcp server static-bind ip-address 192.168.56.16 mac-address 14c9-cf76-dabc 
+ dhcp server static-bind ip-address 192.168.56.76 mac-address f8ed-fc00-b86d 
+ dhcp server static-bind ip-address 192.168.56.93 mac-address 502b-73db-642f 
+ dhcp server static-bind ip-address 192.168.56.118 mac-address 48ea-620d-4b61 
+ dhcp server static-bind ip-address 192.168.56.157 mac-address 58ce-2a84-99eb 
+ dhcp server static-bind ip-address 192.168.56.173 mac-address 70a8-d34f-a5c4 
+ dhcp server static-bind ip-address 192.168.56.174 mac-address 502b-73ac-0e4e 
+ dhcp server static-bind ip-address 192.168.56.181 mac-address 2414-0710-82a2 
+ dhcp server static-bind ip-address 192.168.56.196 mac-address 0050-5698-1f51 
+ dhcp server static-bind ip-address 192.168.56.224 mac-address bcf4-d411-b02b 
+ dhcp server static-bind ip-address 192.168.57.29 mac-address 4074-e06a-3db2 
+ dhcp server static-bind ip-address 192.168.57.86 mac-address 502b-73d0-0ecc 
+ dhcp server static-bind ip-address 192.168.57.141 mac-address 502b-73dc-76eb 
+ dhcp server static-bind ip-address 192.168.57.172 mac-address 10a5-1d54-8b0c 
+ dhcp server static-bind ip-address 192.168.57.176 mac-address e4fd-45a7-7bfa 
+ dhcp server static-bind ip-address 192.168.57.178 mac-address 1051-07e7-cd68 
+ dhcp server dns-list 202.99.160.68 114.114.114.114 
+#
+interface Vlanif58
+ ip address 192.168.58.1 255.255.255.0
+ alias vlanif58
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+ service-manage ssh permit
+ service-manage snmp permit
+ service-manage telnet permit
+ service-manage netconf permit
+ dhcp server mask 255.255.255.0 
+ dhcp server ip-range 192.168.58.2 192.168.58.200
+ dhcp select interface
+ dhcp server gateway-list 192.168.58.1 
+ dhcp server dns-list 192.168.58.1 
+#
+interface Vlanif62
+ ip address 192.168.62.1 255.255.255.0
+ alias vlanif62
+ service-manage https permit
+ service-manage ping permit
+ dhcp server mask 255.255.255.0 
+ dhcp server ip-range 192.168.62.2 192.168.62.200
+ dhcp select interface
+ dhcp server gateway-list 192.168.62.1 
+ dhcp server static-bind ip-address 192.168.62.40 mac-address 5020-6512-3548 
+ dhcp server static-bind ip-address 192.168.62.53 mac-address 14c9-cf58-8e1e 
+ dhcp server static-bind ip-address 192.168.62.170 mac-address 14c9-cf76-dabc 
+ dhcp server dns-list 114.114.114.114 
+#
+interface Vlanif64
+ ip address 192.168.64.1 255.255.255.0
+ alias vlanif64
+ service-manage https permit
+ service-manage ping permit
+ service-manage snmp permit
+ service-manage telnet permit
+ dhcp server mask 255.255.255.0 
+ dhcp server ip-range 192.168.64.2 192.168.64.100
+ dhcp select interface
+ dhcp server gateway-list 192.168.64.1 
+ dhcp server dns-list 114.114.114.114 
+#
+interface Vlanif66
+ ip address 192.168.66.1 255.255.255.0
+ alias vlanif66
+ service-manage https permit
+ service-manage ping permit
+ dhcp server mask 255.255.255.0 
+ dhcp server ip-range 192.168.66.50 192.168.66.99
+ dhcp select interface
+ dhcp server gateway-list 192.168.66.1 
+ dhcp server dns-list 114.114.114.114 
+#
+interface Vlanif67
+ ip address 192.168.67.1 255.255.255.0
+ alias vlanif67
+ service-manage ping permit
+ dhcp server mask 255.255.255.0 
+ dhcp server ip-range 192.168.67.50 192.168.67.100
+ dhcp select interface
+ dhcp server gateway-list 192.168.67.1 
+ dhcp server dns-list 114.114.114.114 202.99.160.68 
+#
+interface Vlanif71
+ ip address 192.168.71.1 255.255.255.0
+ alias vlanif71
+ service-manage https permit
+ service-manage ping permit
+ service-manage telnet permit
+#
+interface MEth0/0/0
+ undo shutdown
+ ip binding vpn-instance default
+ ip address 192.168.0.1 255.255.255.0
+ service-manage http permit
+ service-manage https permit
+ service-manage ping permit
+#
+interface Eth-Trunk10
+ portswitch
+ port link-type trunk
+ port trunk allow-pass vlan 56 58 to 71
+ alias Eth-Trunk10
+#
+l2tp-group default-lns
+ tunnel password cipher %$%$Ybmo8>n'QY3S93G7-~&&/jOc%$%$
+ allow l2tp virtual-template 0 remote client domain default
+#
+interface Virtual-Template0
+ ppp authentication-mode chap
+ remote service-scheme l2tpSScheme_1683787354869
+ ip address 192.168.61.1 255.255.255.0
+ alias L2TP_LNS_0
+ undo service-manage enable
+#
+interface GigabitEthernet0/0/0
+ portswitch
+ undo shutdown
+ port link-type trunk
+ port trunk allow-pass vlan 56 58 to 64 66
+#
+interface GigabitEthernet0/0/1
+ portswitch
+ undo shutdown
+ port link-type trunk
+ port trunk allow-pass vlan 56 58 to 63
+#
+interface GigabitEthernet0/0/2
+ portswitch
+ undo shutdown
+ port link-type trunk
+ port trunk allow-pass vlan 56 58 to 62
+#
+interface GigabitEthernet0/0/3
+ undo shutdown
+#
+interface GigabitEthernet0/0/4
+ undo shutdown
+#
+interface GigabitEthernet0/0/5
+ undo shutdown
+#
+interface GigabitEthernet0/0/6
+ undo shutdown
+#
+interface GigabitEthernet0/0/7
+ portswitch
+ undo shutdown
+ port link-type access
+ port default vlan 56
+#
+interface WAN0/0/0
+ undo shutdown
+ ip address 221.195.51.121 255.255.255.224
+ anti-ddos flow-statistic enable
+ healthcheck liantongcheck
+ gateway 221.195.51.97
+ service-manage https permit
+ service-manage ping permit
+ bandwidth ingress 100000 threshold 95
+ bandwidth egress 100000 threshold 95
+ redirect-reverse next-hop 221.195.51.97
+ ipsec policy ipsec1151449126
+ trap-threshold input-rate 100
+#
+interface WAN0/0/1
+ undo shutdown
+ ip address 221.195.50.121 255.255.255.0
+ gateway 221.195.50.100
+ bandwidth ingress 50000 threshold 80
+ bandwidth egress 50000 threshold 80
+ redirect-reverse next-hop 221.195.50.100
+#
+interface XGigabitEthernet0/0/0
+ undo shutdown
+ eth-trunk 10
+#
+interface XGigabitEthernet0/0/1
+ undo shutdown
+ eth-trunk 10
+#
+interface Virtual-if0
+#
+interface NULL0
+#
+firewall zone local
+ set priority 100
+#
+firewall zone trust
+ set priority 85
+ add interface MEth0/0/0
+ add interface Vlanif1
+#
+firewall zone untrust
+ set priority 5
+ add interface WAN0/0/0
+ add interface WAN0/0/1
+#
+firewall zone dmz
+ set priority 50
+#
+firewall zone name trust2 id 4
+ set priority 90
+ add interface Virtual-Template0
+ add interface Vlanif56
+ add interface Vlanif58
+ add interface Vlanif62
+ add interface Vlanif64
+#
+firewall zone name HB id 5
+ set priority 80
+ add interface Vlanif66
+ add interface Vlanif67
+#
+firewall zone name OT id 6
+ add interface Vlanif71
+#
+api
+ security version tlsv1.2
+#
+undo icmp name timestamp-request receive
+undo icmp name timestamp-reply receive
+undo icmp type 17 code 0 receive
+undo icmp type 18 code 0 receive
+#
+ip route-static 0.0.0.0 0.0.0.0 221.195.51.97
+ip route-static 192.168.72.0 255.255.254.0 192.168.71.2
+ip route-static 192.168.74.0 255.255.255.0 192.168.71.2
+#
+snmp-agent
+snmp-agent local-engineid 800007DB03CC208C60A5CA
+snmp-agent community read cipher %^%#,_25~P^n4*wPrERR'IE'}v"|#c\RR7XxybIcf0h~,VnT=wdRz63M"F$Z\{|2vqxe:d7~zYIK2X;,3S#/%^%#
+snmp-agent community write cipher %^%#H2Kz+M_H!NEFGg:)/{X@RY*2;e$a(BQhMEZ#,`Z.*0c(!QJGlCan6X6p%7yG.yv2VP98HX']\B~xP:))%^%#
+snmp-agent sys-info version v2c v3
+snmp-agent trap source Vlanif58
+snmp-agent trap enable
+#
+undo ssh server compatible-ssh1x enable
+ssh user lyq
+ssh user lyq authentication-type password
+ssh user lyq service-type all
+ssh user lyq sftp-directory hda1:
+ssh server cipher aes256_ctr aes128_ctr
+ssh server hmac sha2_256
+ssh server key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh client cipher aes256_ctr aes128_ctr
+ssh client hmac sha2_256
+ssh client key-exchange dh_group16_sha512 dh_group15_sha512 dh_group14_sha256 dh_group_exchange_sha256
+ssh server dh-exchange min-len 3072
+ssh server publickey ecc
+#
+firewall detect ftp
+#
+ firewall mac-binding enable
+ firewall mac-binding 192.168.1.251 accb-51e1-3388 vid 1
+#
+ ddos-mode detect-only
+#
+ firewall log source 192.168.56.1 1617
+ firewall log host 1 192.168.56.196 514
+ firewall log host heartbeat enable
+ firewall log session log-type syslog
+#
+ v-gateway public ssl version tlsv12
+ v-gateway public ssl public-key algorithm rsa 
+ v-gateway public ssl ciphersuit custom aes256-sha aes128-sha
+ v-gateway ssl-renegotiation-attack defend enable
+ undo v-gateway ssl weak-encryption enable
+ v-gateway czsslvpn interface WAN0/0/0 port 8866 private
+ v-gateway czsslvpn udp-port 8866
+ v-gateway czsslvpn authentication-domain default
+ v-gateway czsslvpn alias czsslvpn
+#
+ v-gateway czit interface WAN0/0/0 port 8867 private
+ v-gateway czit udp-port 8867
+ v-gateway czit alias CZIT
+#
+ v-gateway cv interface WAN0/0/0 port 8899 private
+ v-gateway cv udp-port 8899
+ v-gateway cv alias cv
+#
+#
+ nat server shuizaixian-37777 zone untrust protocol tcp global 221.195.51.121 37777 inside 192.168.1.245 8000 no-reverse
+ nat server HBchelaing-GKJ-28001 zone untrust protocol tcp global 221.195.51.121 28001 inside 192.168.67.3 8010 no-reverse
+ nat server HBchelaing-GKJ-28002 zone untrust protocol tcp global 221.195.51.121 28002 inside 192.168.67.3 8050 no-reverse
+ nat server shuzigongchang-8000 zone untrust protocol tcp global 221.195.51.121 8000 inside 192.168.1.231 8000 no-reverse
+ nat server gongkongji-8888 zone untrust protocol tcp global 221.195.51.121 8888 inside 192.168.1.114 8888 no-reverse
+ nat server dingwei-46000 zone untrust protocol tcp global 221.195.51.121 46000 inside 192.168.1.110 46000 no-reverse
+ nat server dingwei-40000 zone untrust protocol tcp global 221.195.51.121 40000 inside 192.168.1.110 40000 no-reverse
+ nat server dingwei-9999 zone untrust protocol tcp global 221.195.51.121 9999 inside 192.168.1.110 9999 no-reverse
+ nat server dingwei-26000 zone untrust protocol tcp global 221.195.51.121 26000 inside 192.168.1.110 26000 no-reverse
+ nat server shuzigongchang-8000-neibu zone trust protocol tcp global 221.195.51.121 8000 inside 192.168.1.231 8000 no-reverse
+ nat server dingwei-9999-trust zone trust protocol tcp global 221.195.51.121 9999 inside 192.168.1.110 9999 no-reverse
+ nat server dingwei-40000-trust zone trust protocol tcp global 221.195.51.121 40000 inside 192.168.1.110 40000 no-reverse
+ nat server dingwei-46000-trust zone trust protocol tcp global 221.195.51.121 46000 inside 192.168.1.110 46000 no-reverse
+ nat server shuzigongchang-ssh zone untrust protocol tcp global 221.195.51.121 2022 inside 192.168.1.231 22 no-reverse
+ nat server gongkongji-8888-trust zone trust protocol tcp global 221.195.51.121 8888 inside 192.168.1.114 8888 no-reverse
+ nat server shuzigongchang-8000-neibu2 zone trust2 protocol tcp global 221.195.51.121 8000 inside 192.168.1.231 8000 no-reverse
+ nat server dingwei-9999-trust2 zone trust2 protocol tcp global 221.195.51.121 9999 inside 192.168.1.110 9999 no-reverse
+ nat server dingwei-40000-trust2 zone trust2 protocol tcp global 221.195.51.121 40000 inside 192.168.1.110 40000 no-reverse
+ nat server dingwei-46000-trust2 zone trust2 protocol tcp global 221.195.51.121 46000 inside 192.168.1.110 46000 no-reverse
+ nat server gongkongji-8888-trust2 zone trust2 protocol tcp global 221.195.51.121 8888 inside 192.168.1.114 8888 no-reverse
+ nat server zabbix zone untrust protocol tcp global 221.195.51.121 10050 10051 inside 192.168.58.210 10050 10051 no-reverse nat-disable
+ nat server zabbix_UDP zone untrust protocol udp global 221.195.51.121 10050 10051 inside 192.168.58.210 10050 10051 no-reverse nat-disable
+ nat server geos-ssh zone untrust protocol tcp global 221.195.51.121 2023 inside 192.168.1.232 22 no-reverse nat-disable
+ nat server C04huanbao-8800 zone untrust protocol tcp global 221.195.51.121 8800 inside 192.168.66.100 8000 no-reverse
+ nat server C04huanbao-8800udp zone untrust protocol udp global 221.195.51.121 8800 inside 192.168.66.100 8000 no-reverse nat-disable
+ nat server test zone untrust protocol tcp global 221.195.52.221 www inside 192.168.1.246 www unr-route nat-disable
+ nat server HBchelaing-NVR-28003 zone untrust protocol tcp global 221.195.51.121 28003 inside 192.168.67.2 rtsp no-reverse
+#
+user-interface con 0
+ authentication-mode password
+ set authentication password cipher $1c$;t@)+~=m;M$a21O.y_u.W_Srp-GQ_!Sf`m2)3f'K23.>W'&e}|($
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound telnet
+user-interface vty 16 20
+#
+pki realm default
+#
+profile type url-filter name url_zhong
+ category pre-defined control-level medium
+ default action alert
+ https-filter enable
+#
+sa
+#
+profile type dns-filter name dns_zhong
+ category pre-defined control-level medium
+#
+location
+ #
+ geo-location-set 1 
+  add geo-location AD 
+  add geo-location AE 
+  add geo-location AF 
+  add geo-location AG 
+  add geo-location AL 
+  add geo-location AM 
+  add geo-location AN 
+  add geo-location AO 
+  add geo-location AQ 
+  add geo-location AR 
+  add geo-location AS 
+  add geo-location AT 
+  add geo-location AU 
+  add geo-location AW 
+  add geo-location AX 
+  add geo-location AZ 
+  add geo-location BA 
+  add geo-location BB 
+  add geo-location BD 
+  add geo-location BE 
+  add geo-location BF 
+  add geo-location BG 
+  add geo-location BH 
+  add geo-location BI 
+  add geo-location BJ 
+  add geo-location BM 
+  add geo-location BN 
+  add geo-location BO 
+  add geo-location BR 
+  add geo-location BS 
+  add geo-location BT 
+  add geo-location BV 
+ geo-location-set 2 
+  add geo-location BW 
+  add geo-location BY 
+  add geo-location BZ 
+  add geo-location CA 
+  add geo-location CD 
+  add geo-location CF 
+  add geo-location CG 
+  add geo-location CH 
+  add geo-location CI 
+  add geo-location CK 
+  add geo-location CL 
+  add geo-location CM 
+  add geo-location CO 
+  add geo-location CR 
+  add geo-location CU 
+  add geo-location CV 
+  add geo-location CY 
+  add geo-location CZ 
+  add geo-location DE 
+  add geo-location DJ 
+  add geo-location DK 
+  add geo-location DM 
+  add geo-location DO 
+  add geo-location DZ 
+  add geo-location EC 
+  add geo-location EE 
+  add geo-location EG 
+  add geo-location EH 
+  add geo-location ER 
+  add geo-location ES 
+  add geo-location ET 
+  add geo-location FI 
+ geo-location-set 3 
+  add geo-location FJ 
+  add geo-location FK 
+  add geo-location FM 
+  add geo-location FO 
+  add geo-location FR 
+  add geo-location GA 
+  add geo-location GB 
+  add geo-location GD 
+  add geo-location GE 
+  add geo-location GF 
+  add geo-location GG 
+  add geo-location GH 
+  add geo-location GI 
+  add geo-location GL 
+  add geo-location GM 
+  add geo-location GN 
+  add geo-location GP 
+  add geo-location GQ 
+  add geo-location GR 
+  add geo-location GS 
+  add geo-location GT 
+  add geo-location GU 
+  add geo-location GW 
+  add geo-location GY 
+  add geo-location HM 
+  add geo-location HN 
+  add geo-location HR 
+  add geo-location HT 
+  add geo-location HU 
+  add geo-location ID 
+  add geo-location IE 
+  add geo-location IL 
+ geo-location-set 4 
+  add geo-location IM 
+  add geo-location IN 
+  add geo-location IO 
+  add geo-location IQ 
+  add geo-location IR 
+  add geo-location IS 
+  add geo-location IT 
+  add geo-location JE 
+  add geo-location JM 
+  add geo-location JO 
+  add geo-location JP 
+  add geo-location KE 
+  add geo-location KG 
+  add geo-location KH 
+  add geo-location KI 
+  add geo-location KM 
+  add geo-location KN 
+  add geo-location KP 
+  add geo-location KR 
+  add geo-location KW 
+  add geo-location KY 
+  add geo-location KZ 
+  add geo-location LA 
+  add geo-location LB 
+  add geo-location LC 
+  add geo-location MF 
+  add geo-location LI 
+  add geo-location LK 
+  add geo-location LR 
+  add geo-location LS 
+  add geo-location LT 
+  add geo-location LU 
+ geo-location-set 5 
+  add geo-location LV 
+  add geo-location LY 
+  add geo-location MA 
+  add geo-location MC 
+  add geo-location MD 
+  add geo-location ME 
+  add geo-location MG 
+  add geo-location MH 
+  add geo-location MK 
+  add geo-location ML 
+  add geo-location MM 
+  add geo-location MN 
+  add geo-location MP 
+  add geo-location MQ 
+  add geo-location MR 
+  add geo-location MS 
+  add geo-location MT 
+  add geo-location MU 
+  add geo-location MV 
+  add geo-location MW 
+  add geo-location MX 
+  add geo-location MY 
+  add geo-location MZ 
+  add geo-location NA 
+  add geo-location NC 
+  add geo-location NE 
+  add geo-location NF 
+  add geo-location NG 
+  add geo-location NI 
+  add geo-location NL 
+  add geo-location NO 
+  add geo-location NP 
+ geo-location-set 6 
+  add geo-location NR 
+  add geo-location NU 
+  add geo-location NZ 
+  add geo-location OM 
+  add geo-location PA 
+  add geo-location PE 
+  add geo-location PF 
+  add geo-location PG 
+  add geo-location PH 
+  add geo-location PK 
+  add geo-location PL 
+  add geo-location PM 
+  add geo-location PR 
+  add geo-location PS 
+  add geo-location PT 
+  add geo-location PW 
+  add geo-location PY 
+  add geo-location QA 
+  add geo-location RE 
+  add geo-location RO 
+  add geo-location RS 
+  add geo-location RU 
+  add geo-location RW 
+  add geo-location SA 
+  add geo-location SB 
+  add geo-location SC 
+  add geo-location SD 
+  add geo-location SE 
+  add geo-location SG 
+  add geo-location SI 
+  add geo-location SJ 
+  add geo-location SK 
+ geo-location-set 7 
+  add geo-location SL 
+  add geo-location SM 
+  add geo-location SN 
+  add geo-location SO 
+  add geo-location SR 
+  add geo-location ST 
+  add geo-location SV 
+  add geo-location SY 
+  add geo-location SZ 
+  add geo-location TC 
+  add geo-location TD 
+  add geo-location TG 
+  add geo-location TH 
+  add geo-location TJ 
+  add geo-location TK 
+  add geo-location TL 
+  add geo-location TM 
+  add geo-location TN 
+  add geo-location TO 
+  add geo-location TR 
+  add geo-location TT 
+  add geo-location TV 
+  add geo-location TZ 
+  add geo-location UA 
+  add geo-location UG 
+  add geo-location US 
+  add geo-location UY 
+  add geo-location UZ 
+  add geo-location VA 
+  add geo-location VC 
+  add geo-location VE 
+  add geo-location VG 
+ geo-location-set 8 
+  add geo-location VG 
+  add geo-location VI 
+  add geo-location VN 
+  add geo-location VU 
+  add geo-location WF 
+  add geo-location YE 
+  add geo-location WS 
+  add geo-location YT 
+  add geo-location ZA 
+  add geo-location ZM 
+  add geo-location ZW 
+  add geo-location CE 
+ geo-location-set  
+  add geo-location-set 1 
+  add geo-location-set 2 
+  add geo-location-set 3 
+  add geo-location-set 4 
+  add geo-location-set 5 
+  add geo-location-set 6 
+  add geo-location-set 7 
+  add geo-location-set 8 
+#
+nat address-group 4.5.6.7 0
+ mode pat
+ section 0 4.5.6.7 4.5.6.7
+#
+nat address-group 221.195.51.121 1
+ mode pat
+ section 0 221.195.51.121 221.195.51.121
+#
+multi-interface
+ mode proportion-of-bandwidth
+ add interface WAN0/0/0
+ add interface WAN0/0/1
+#
+#****BEGIN***czsslvpn**1****#
+v-gateway czsslvpn
+ basic
+  dns-server 114.114.114.114  
+  ssl version tlsv12
+  ssl timeout 1440
+  ssl lifecycle 1440
+  ssl public-key algorithm rsa 
+  ssl ciphersuit custom aes256-sha aes128-sha
+ service
+  network-extension enable
+  network-extension keep-alive enable
+  network-extension keep-alive interval 120
+  network-extension netpool 192.168.59.2 192.168.59.200 255.255.255.0
+  netpool 192.168.59.2 default
+  network-extension mode manual
+  network-extension manual-route 192.168.1.0 255.255.255.0
+  network-extension manual-route 192.168.56.0 255.255.254.0
+  network-extension manual-route 192.168.58.0 255.255.255.0
+  network-extension manual-route 192.168.5.0 255.255.255.0
+  network-extension manual-route 192.168.64.0 255.255.255.0
+  network-extension manual-route 10.3.1.0 255.255.255.0
+  network-extension manual-route 192.168.20.0 255.255.255.0
+  network-extension manual-route 192.168.72.0 255.255.255.0
+  network-extension manual-route 192.168.74.0 255.255.255.0
+  network-extension manual-route 192.168.73.0 255.255.255.0
+ security
+  policy-default-action permit vt-src-ip
+  certification cert-anonymous cert-field user-filter subject cn group-filter subject cn
+  certification cert-anonymous filter-policy permit-all
+  certification cert-challenge cert-field user-filter subject cn
+  certification user-cert-filter key-usage any
+  public-user enable
+  public-user default-login-number 90 
+ hostchecker
+ cachecleaner
+ vpndb
+  group /default
+ role
+ role default
+  role default condition all
+  role default network-extension enable
+#****END****#
+#****BEGIN***czit**1****#
+v-gateway czit
+ basic
+  ssl version tlsv12
+  ssl timeout 5
+  ssl lifecycle 1440
+  ssl public-key algorithm rsa 
+  ssl ciphersuit custom aes256-sha aes128-sha
+ service
+  network-extension enable
+  network-extension keep-alive enable
+  network-extension keep-alive interval 120
+  network-extension netpool 192.168.58.240 192.168.58.245 255.255.255.0
+  netpool 192.168.58.240 default
+  network-extension mode manual
+  network-extension manual-route 192.168.9.0 255.255.255.0
+  network-extension manual-route 192.168.56.0 255.255.254.0
+  network-extension manual-route 192.168.64.0 255.255.255.0
+  network-extension manual-route 192.168.5.0 255.255.255.0
+  network-extension manual-route 192.168.1.0 255.255.255.0
+  network-extension manual-route 192.168.73.0 255.255.255.0
+  network-extension manual-route 192.168.71.0 255.255.255.0
+  network-extension manual-route 192.168.72.0 255.255.255.0
+  network-extension manual-route 192.168.74.0 255.255.255.0
+  network-extension manual-route 192.168.20.0 255.255.255.0
+ security
+  policy-default-action permit vt-src-ip
+  certification cert-anonymous cert-field user-filter subject cn group-filter subject cn
+  certification cert-anonymous filter-policy permit-all
+  certification cert-challenge cert-field user-filter subject cn
+  certification user-cert-filter key-usage any
+  public-user enable
+  public-user default-login-number 5 
+ hostchecker
+ cachecleaner
+ vpndb
+  group /default
+ role
+ role default
+  role default condition all
+  role default network-extension enable
+#****END****#
+#****BEGIN***cv**1****#
+v-gateway cv
+ basic
+  ssl version tlsv12
+  ssl timeout 5
+  ssl lifecycle 1440
+  ssl public-key algorithm rsa 
+  ssl ciphersuit custom aes256-sha aes128-sha
+ service
+  network-extension enable
+  network-extension keep-alive enable
+  network-extension keep-alive interval 120
+  network-extension netpool 192.168.59.202 192.168.59.203 255.255.255.0
+  netpool 192.168.59.202 default
+  network-extension mode manual
+  network-extension manual-route 192.168.74.0 255.255.255.0
+  network-extension manual-route 192.168.20.164 255.255.255.255
+  network-extension manual-route 192.168.20.165 255.255.255.255
+ security
+  policy-default-action permit vt-src-ip
+  certification cert-anonymous cert-field user-filter subject cn group-filter subject cn
+  certification cert-anonymous filter-policy permit-all
+  certification cert-challenge cert-field user-filter subject cn
+  certification user-cert-filter key-usage any
+  undo public-user enable
+ hostchecker
+ cachecleaner
+ vpndb
+  group /default
+ role
+ role default
+  role default condition all
+  role default network-extension enable
+#****END****#
+#
+right-manager server-group
+#
+sandbox cloud
+ linkage enable
+ server deployment-region china
+ file-set EXE max-size 2048
+ file-set GZIP max-size 2048
+ file-set OFFICE max-size 2048
+ file-set PDF max-size 2048
+#
+IoT
+#
+network-scan
+ network-scan timeout per-asset 300
+ network-scan timeout entire-scan 23
+ conflict-resolve override
+#
+ztna
+#
+device-classification
+ device-group pc
+ device-group mobile-terminal
+ device-group undefined-group
+#
+user-manage single-sign-on ad
+user-manage single-sign-on tsm
+user-manage single-sign-on radius
+user-manage auto-sync online-user
+user-manage server-sync tsm
+#
+security-policy
+ rule name guowai_to_trust_deny
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone HB
+  destination-zone trust
+  destination-zone trust2
+  source-address geo-location-set 
+  action deny
+ rule name deny_shangwang
+  disable
+  destination-zone untrust
+  source-address 192.168.74.99 mask 255.255.255.255
+  action deny
+ rule name permit_trustSZGC_trust2NAS_copy
+  source-zone trust
+  destination-zone trust2
+  source-address 192.168.1.231 mask 255.255.255.255
+  destination-address 192.168.57.222 mask 255.255.255.255
+  action permit
+ rule name petmit_trust2_OT
+  source-zone trust2
+  destination-zone OT
+  action permit
+ rule name petmit_OT_trust2_57.222
+  source-zone OT
+  destination-zone trust2
+  source-address 192.168.73.11 mask 255.255.255.255
+  source-address 192.168.74.0 mask 255.255.255.0
+  destination-address 192.168.57.222 mask 255.255.255.255
+  action permit
+ rule name permit_c04huanbao
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone HB
+  destination-address 192.168.66.100 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8000
+  action permit
+ rule name permit_zabbix
+  disable
+  source-zone untrust
+  destination-zone trust2
+  source-address 123.56.24.51 mask 255.255.255.255
+  destination-address 192.168.58.210 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 10050 to 10051
+  service protocol udp source-port 0 to 65535 destination-port 10050 to 10051
+  action permit
+ rule name permit_ipsec_zongbu_lianjie
+  source-zone untrust
+  destination-zone local
+  source-address 221.216.7.90 mask 255.255.255.255
+  source-address 61.50.115.118 mask 255.255.255.255
+  destination-address 221.195.51.121 mask 255.255.255.255
+  action permit
+ rule name permit_ipsec_zongbu_data
+  source-zone untrust
+  destination-zone trust2
+  source-address 172.16.1.0 mask 255.255.255.0
+  source-address 192.168.5.0 mask 255.255.255.0
+  destination-address 192.168.56.0 mask 255.255.254.0
+  action permit
+ rule name permit_ipsec_huaweiyun_lianjie
+  source-zone untrust
+  destination-zone local
+  source-address 1.94.217.7 mask 255.255.255.255
+  destination-address 221.195.51.121 mask 255.255.255.255
+  action permit
+ rule name permit_ipsec_miyun_lianjie
+  source-zone untrust
+  destination-zone local
+  source-address 124.65.91.90 mask 255.255.255.255
+  destination-address 221.195.51.121 mask 255.255.255.255
+  action permit
+ rule name permit_ipsec_huaweiyun_data
+  source-zone untrust
+  destination-zone trust2
+  source-address 192.168.9.0 mask 255.255.255.0
+  destination-address 192.168.58.0 mask 255.255.255.0
+  action permit
+ rule name permit_ipsec_miyun_data
+  source-zone untrust
+  destination-zone trust2
+  source-address 192.168.13.0 mask 255.255.255.0
+  source-address 192.168.20.172 mask 255.255.255.255
+  source-address 192.168.20.176 mask 255.255.255.255
+  destination-address 192.168.56.0 mask 255.255.254.0
+  destination-address 192.168.58.0 mask 255.255.255.0
+  destination-address 192.168.74.0 mask 255.255.255.0
+  action permit
+ rule name permit_ipsec_miyun_beifendata
+  source-zone untrust
+  destination-zone OT
+  source-address 192.168.20.0 mask 255.255.255.0
+  destination-address 192.168.74.0 mask 255.255.255.0
+  action permit
+ rule name permit_sslvpn_lianjie
+  source-zone untrust
+  destination-zone local
+  destination-address 221.195.51.121 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8866
+  service protocol tcp source-port 0 to 65535 destination-port 8867
+  service protocol tcp source-port 0 to 65535 destination-port 8899
+  service protocol udp source-port 0 to 65535 destination-port 8866
+  action permit
+ rule name permit_sslvpn_data
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone OT
+  destination-zone local
+  destination-zone trust
+  destination-zone trust2
+  source-address 192.168.58.0 mask 255.255.255.0
+  source-address 192.168.59.0 mask 255.255.255.0
+  destination-address 192.168.1.0 mask 255.255.255.0
+  destination-address 192.168.56.0 mask 255.255.254.0
+  destination-address 192.168.58.0 mask 255.255.255.0
+  destination-address 192.168.59.0 mask 255.255.255.0
+  destination-address 192.168.62.0 mask 255.255.255.0
+  destination-address 192.168.64.0 mask 255.255.255.0
+  destination-address 192.168.71.0 mask 255.255.255.0
+  destination-address 192.168.72.0 mask 255.255.255.0
+  destination-address 192.168.73.0 mask 255.255.255.0
+  destination-address 192.168.74.0 mask 255.255.255.0
+  destination-address 192.168.9.0 mask 255.255.255.0
+  profile av default
+  profile ips outside_firewall
+  action permit
+ rule name permit_trust_local
+  policy logging
+  session logging
+  source-zone local
+  source-zone trust
+  destination-zone local
+  destination-zone trust
+  action permit
+ rule name permit_trust2_local
+  policy logging
+  session logging
+  source-zone local
+  source-zone trust2
+  destination-zone local
+  destination-zone trust2
+  action permit
+ rule name permit_untrust_local_8443
+  source-zone untrust
+  destination-zone local
+  service protocol tcp source-port 0 to 65535 destination-port 8443
+  action permit
+ rule name permit_untrust_local_l2tp
+  source-zone untrust
+  destination-zone local
+  service l2tp
+  action permit
+ rule name deny_to_local
+  source-zone untrust
+  destination-zone local
+  action deny
+ rule name permit_trust2_zongbu_U8
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.0 mask 255.255.254.0
+  destination-address 192.168.5.184 mask 255.255.255.255
+  destination-address 192.168.5.97 mask 255.255.255.255
+  action permit
+ rule name permit_trust2_NAS
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.0 mask 255.255.254.0
+  destination-address 172.16.1.4 mask 255.255.255.255
+  action permit
+ rule name permit_trust2_net
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.0 mask 255.255.254.0
+  destination-address 10.3.1.0 mask 255.255.255.0
+  action permit
+ rule name permit_trust2_xiangmuGL
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.0 mask 255.255.254.0
+  destination-address 192.168.5.177 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8080
+  action permit
+ rule name deny_to_zongbu
+  disable
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.0 mask 255.255.248.0
+  destination-address 172.16.1.0 mask 255.255.255.0
+  destination-address 192.168.5.0 mask 255.255.255.0
+  action deny
+ rule name trust_untrust_permit
+  policy logging
+  session logging
+  traffic logging disable
+  source-zone HB
+  source-zone OT
+  source-zone local
+  source-zone trust
+  source-zone trust2
+  destination-zone untrust
+  profile av default
+  profile ips ids
+  profile url-filter url_zhong
+  profile aapt default
+  profile casa default
+  profile dns-filter dns_zhong
+  action permit
+ rule name shuizaixian_8000
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.1.245 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8000
+  profile av default
+  profile ips ids
+  profile url-filter url_zhong
+  action permit
+ rule name NVR-554
+  disable
+  session logging
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.1.246 mask 255.255.255.255
+  destination-address 192.168.1.251 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 554
+  action permit
+ rule name dingwei
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.1.110 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 26000
+  service protocol tcp source-port 0 to 65535 destination-port 40000
+  service protocol tcp source-port 0 to 65535 destination-port 46000
+  service protocol tcp source-port 0 to 65535 destination-port 9999
+  profile av default
+  profile ips default
+  profile url-filter url_zhong
+  action permit
+ rule name shuzigongchang
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.1.231 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8000
+  service protocol udp source-port 0 to 65535 destination-port 8000
+  profile av default
+  profile ips default
+  profile url-filter url_zhong
+  action permit
+ rule name gongkongji
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.1.114 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8888
+  profile av default
+  profile ips default
+  profile url-filter url_zhong
+  action permit
+ rule name geos
+  disable
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone trust
+  destination-address 192.168.1.232 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 22
+  profile av default
+  profile ips default
+  profile url-filter url_zhong
+  action permit
+ rule name permit_trust2_trust
+  policy logging
+  session logging
+  source-zone trust2
+  destination-zone trust
+  action permit
+ rule name permit_trust_trust2dayin
+  policy logging
+  session logging
+  source-zone trust
+  destination-zone trust2
+  destination-address 192.168.57.202 mask 255.255.255.255
+  action permit
+ rule name permit_trust&trust2_HB
+  source-zone trust
+  source-zone trust2
+  destination-zone HB
+  action permit
+ rule name permit_HBcheliang-GKJ
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone HB
+  destination-address 192.168.67.3 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8010
+  service protocol tcp source-port 0 to 65535 destination-port 8050
+  profile url-filter url_zhong
+  action permit
+ rule name permit_HBcheliang-NVR
+  policy logging
+  session logging
+  traffic logging enable
+  source-zone untrust
+  destination-zone HB
+  destination-address 192.168.67.2 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 554
+  profile url-filter url_zhong
+  action permit
+#
+auth-policy
+#
+traffic-policy
+ profile 40
+  bandwidth maximum-bandwidth per-ip upstream 40000
+  bandwidth guaranteed-bandwidth per-ip upstream 8000
+  bandwidth maximum-bandwidth per-ip downstream 40000
+  bandwidth guaranteed-bandwidth per-ip downstream 8000
+ profile 30
+  bandwidth maximum-bandwidth per-ip upstream 30000
+  bandwidth maximum-bandwidth per-ip downstream 30000
+ profile 
+  bandwidth maximum-bandwidth whole upstream 5000
+  bandwidth maximum-bandwidth whole downstream 20000
+  bandwidth maximum-bandwidth per-ip upstream 5000
+  bandwidth maximum-bandwidth per-ip downstream 15000
+ profile 10
+  bandwidth maximum-bandwidth whole upstream 40000
+  bandwidth maximum-bandwidth whole downstream 40000
+  bandwidth maximum-bandwidth per-ip upstream 10000
+  bandwidth maximum-bandwidth per-ip downstream 10000
+ profile vlan1
+  bandwidth maximum-bandwidth whole upstream 10000
+  bandwidth maximum-bandwidth whole downstream 20000
+  bandwidth maximum-bandwidth per-ip upstream 7000
+  bandwidth maximum-bandwidth per-ip downstream 15000
+ profile 20M
+  bandwidth reference-mode rule-shared
+  bandwidth maximum-bandwidth whole upstream 20000
+  bandwidth maximum-bandwidth whole downstream 20000
+ profile ·
+  bandwidth maximum-bandwidth whole upstream 8000
+  bandwidth maximum-bandwidth whole downstream 25000
+  bandwidth maximum-bandwidth per-ip upstream 5000
+  bandwidth maximum-bandwidth per-ip downstream 15000
+ profile 鱣100M
+  bandwidth guaranteed-bandwidth whole upstream 100000
+  bandwidth guaranteed-bandwidth whole downstream 100000
+  bandwidth priority 7
+ profile 20
+  bandwidth maximum-bandwidth per-ip upstream 20000
+  bandwidth maximum-bandwidth per-ip downstream 20000
+ profile 40a
+  bandwidth maximum-bandwidth per-ip upstream 40000
+  bandwidth maximum-bandwidth per-ip downstream 40000
+ profile 70
+  bandwidth reference-mode rule-shared
+  bandwidth maximum-bandwidth whole upstream 70000
+  bandwidth maximum-bandwidth whole downstream 70000
+ profile 
+  bandwidth maximum-bandwidth whole upstream 15000
+  bandwidth maximum-bandwidth whole downstream 15000
+ profile ϴ֤10M
+  bandwidth guaranteed-bandwidth whole upstream 10000
+  bandwidth guaranteed-bandwidth whole downstream 10000
+ rule name sslvpn
+  disable
+  source-zone untrust
+  source-address 192.168.59.0 mask 255.255.255.0
+  action qos profile 40a
+ rule name ϴ
+  source-zone untrust
+  destination-zone HB
+  action qos profile ϴ֤10M
+ rule name ϴ2
+  source-zone HB
+  destination-zone untrust
+  action qos profile ϴ֤10M
+ rule name 
+  source-zone trust
+  source-zone trust2
+  destination-zone untrust
+  application app TencentMeeting
+  application app VooVMeeting
+  application app XiaoYuYiLian
+  action qos profile 鱣100M
+ rule name ʱ
+  disable
+  source-address 192.168.56.152 mask 255.255.255.255
+  source-address 192.168.57.126 mask 255.255.255.255
+  action qos profile 20M
+ rule name ʱ2
+  disable
+  destination-address 192.168.57.126 mask 255.255.255.255
+  action qos profile 20M
+ rule name ʱ
+  source-zone trust
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.173 mask 255.255.255.255
+  source-address 192.168.56.176 mask 255.255.255.255
+  source-address 192.168.56.194 mask 255.255.255.255
+  action no-qos
+ rule name 
+  source-zone trust
+  source-zone trust2
+  destination-zone untrust
+  application app Thunder
+  application app eDonkey_eMule
+  application category Entertainment sub-category Peercasting
+  application category General_Internet sub-category Network_Storage
+  application label P2P-Based
+  action qos profile 20M
+ rule name Ƶ-
+  source-zone trust2
+  destination-zone untrust
+  application app Bilibili
+  application app DouYin
+  application app FanQieReader
+  application app HePingJingYing
+  application app KuaiShou
+  application app QiYi
+  application app TaoBao_Video
+  application app WangZheRongYao
+  application app WangZheZhaoHuan
+  application app WindowsUpdate
+  application app YouKu
+  application category General_Internet sub-category AppStore
+  time-range zaoshang
+  action qos profile 20M
+ rule name QC+CK+CJ
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.57.214 mask 255.255.255.255
+  source-address 192.168.57.215 mask 255.255.255.255
+  source-address 192.168.57.217 mask 255.255.255.255
+  action qos profile 30
+ rule name vlan1
+  source-zone trust
+  destination-zone untrust
+  source-address 192.168.1.0 mask 255.255.255.0
+  action qos profile 10
+ rule name OT_MY
+  source-zone OT
+  destination-zone untrust
+  source-address 192.168.74.101 mask 255.255.255.255
+  destination-address 192.168.20.165 mask 255.255.255.255
+  action qos profile 70
+ rule name NAS_MY
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.57.222 mask 255.255.255.255
+  destination-address 192.168.13.99 mask 255.255.255.255
+  action qos profile 70
+ rule name 칫
+  source-zone trust
+  source-zone trust2
+  destination-zone untrust
+  action qos profile 20
+ rule name 칫-
+  source-zone untrust
+  destination-zone trust
+  destination-zone trust2
+  action qos profile 20
+#
+policy-based-route
+#
+nat-policy
+ rule name no_nat
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.56.0 mask 255.255.248.0
+  destination-address 10.3.1.0 mask 255.255.255.0
+  destination-address 172.16.1.0 mask 255.255.255.0
+  destination-address 192.168.13.0 mask 255.255.255.0
+  destination-address 192.168.20.0 mask 255.255.255.0
+  destination-address 192.168.5.0 mask 255.255.255.0
+  action no-nat
+ rule name no_nat_beifen_tomiyun
+  source-zone OT
+  destination-zone untrust
+  source-address 192.168.74.0 mask 255.255.255.0
+  destination-address 192.168.20.0 mask 255.255.255.0
+  action no-nat
+ rule name no_nat_huaweiyun
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.58.0 mask 255.255.255.0
+  destination-address 192.168.9.0 mask 255.255.255.0
+  action no-nat
+ rule name no_nat_miyun
+  source-zone trust2
+  destination-zone untrust
+  source-address 192.168.58.0 mask 255.255.255.0
+  destination-address 192.168.13.0 mask 255.255.255.0
+  action no-nat
+ rule name nat
+  source-zone HB
+  source-zone OT
+  source-zone trust
+  source-zone trust2
+  egress-interface WAN0/0/0
+  action source-nat easy-ip
+ rule name fangwen-1.231:8000
+  source-zone trust
+  source-zone trust2
+  destination-zone trust
+  destination-address 192.168.1.231 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8000
+  action source-nat address-group 221.195.51.121
+ rule name fangwen-1.110:9999
+  source-zone trust
+  source-zone trust2
+  destination-zone trust
+  destination-address 192.168.1.110 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 9999
+  action source-nat address-group 221.195.51.121
+ rule name fangwen-1.110:40000
+  source-zone trust
+  source-zone trust2
+  destination-zone trust
+  destination-address 192.168.1.110 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 40000
+  action source-nat address-group 221.195.51.121
+ rule name fangwen-1.110:46000
+  source-zone trust
+  source-zone trust2
+  destination-zone trust
+  destination-address 192.168.1.110 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 46000
+  action source-nat address-group 221.195.51.121
+ rule name fangwen-1.114:8888
+  source-zone trust
+  source-zone trust2
+  destination-zone trust
+  destination-address 192.168.1.114 mask 255.255.255.255
+  service protocol tcp source-port 0 to 65535 destination-port 8888
+  action source-nat address-group 221.195.51.121
+#
+proxy-policy
+#
+quota-policy
+#
+pcp-policy
+#
+dns-transparent-policy
+ dns server bind interface WAN0/0/0 preferred 202.99.160.68 
+ mode based-on-multi-interface
+#
+rightm-policy
+#
+decryption-policy
+#
+flow-probe-policy
+#
+mac-access-profile name mac_access_profile
+#
+return
+
