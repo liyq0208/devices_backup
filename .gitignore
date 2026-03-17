@@ -1,0 +1,35 @@
+# ---- backups 目录 ----
+backups/
+
+# ---- Python 编译/缓存文件 ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- 打包/构建产物 ----
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ---- 测试/覆盖率缓存 ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---- 类型检查/工具缓存 ----
+.mypy_cache/
+.pytype/
+.ruff_cache/
+.pyre/
+
+# ---- 日志/运行时临时文件 ----
+*.log
+*.tmp
+*.temp
+*.sqlite3
+*.db
+
+# ---- Jupyter Notebook 检查点 ----
+.ipynb_checkpoints/
