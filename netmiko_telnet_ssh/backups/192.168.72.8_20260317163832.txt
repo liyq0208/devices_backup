@@ -1,0 +1,126 @@
+===== 华为设备 192.168.72.8 执行结果 =====
+执行时间：2026-03-17 16:38:32
+============================================================
+
+===== display current-configuration 结果=====
+!Software Version V200R008C00SPC500
+#
+sysname zhongkongshi_OTSW
+#
+vlan batch 72 74 741
+#
+telnet server enable
+#
+clock timezone UTC add 08:00:00
+#
+vlan 74
+ mux-vlan
+ subordinate separate 741
+#
+aaa
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default
+ domain default_admin
+ local-user admin password irreversible-cipher %^%#+h7N;`Q#>7%Y\}D,c\H5pS.^!`mFOV)#%j%d7YGBWSw|~W|}^R@:}-N%Nng+%^%#
+ local-user admin privilege level 15
+ local-user admin service-type telnet http
+#
+interface Vlanif1
+#
+interface Vlanif72
+ ip address 192.168.72.8 255.255.255.0
+#
+interface Eth-Trunk10
+ port link-type trunk
+ port trunk allow-pass vlan 2 to 4094
+#
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 741
+ port mux-vlan enable vlan 741
+#
+interface GigabitEthernet0/0/2
+ port link-type access
+ port default vlan 741
+ port mux-vlan enable vlan 741
+#
+interface GigabitEthernet0/0/3
+ port link-type access
+ port default vlan 741
+ port mux-vlan enable vlan 741
+#
+interface GigabitEthernet0/0/4
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+ eth-trunk 10
+#
+interface GigabitEthernet0/0/24
+ eth-trunk 10
+#
+interface GigabitEthernet0/0/25
+#
+interface GigabitEthernet0/0/26
+#
+interface GigabitEthernet0/0/27
+#
+interface GigabitEthernet0/0/28
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.72.1
+#
+snmp-agent
+snmp-agent local-engineid 800007DB0348D5391FB2D7
+snmp-agent community write cipher %^%#Ljbu0w)p4J&}*gG&Y(!(}>Wp<v9"|I@W0*U`4/r20SI*Cd]by+f9P83W(j:~/H5@0\}/m:=O(zJYnWND%^%# mib-view allextrmon
+snmp-agent sys-info version v2c v3
+snmp-agent mib-view included allextrmon iso
+snmp-agent mib-view excluded allextrmon rmon
+#
+user-interface con 0
+ authentication-mode password
+ set authentication password cipher $1a$X}+i;9QT&'$;=HoS"!+P!-ptq$>-FISY)8UKN{oQ(&0~7FQ2Ad.$
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound telnet
+user-interface vty 16 20
+#
+return
+

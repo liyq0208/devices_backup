@@ -1,0 +1,96 @@
+===== 华为设备 192.168.72.3 执行结果 =====
+执行时间：2026-03-17 16:38:28
+============================================================
+
+===== display current-configuration 结果=====
+#
+ version 5.20.99, Release 1115
+#
+ sysname H3C
+#
+ domain default enable system
+#
+ ipv6
+#
+ telnet server enable
+#
+ port-group-vlan 1
+#
+ password-recovery enable
+#
+vlan 1
+#
+vlan 72 to 73
+#
+domain system
+ access-limit disable
+ state active
+ idle-cut disable
+ self-service-url disable
+#
+user-group system
+ group-attribute allow-guest
+#
+local-user admin
+ password cipher $c$3$s8B1Ugyc/ho+jqmn3+fFlNoij3/zwGeK3rzv0w==
+ authorization-attribute level 3
+ service-type telnet
+ service-type web
+#
+interface NULL0
+#
+interface Vlan-interface1
+#
+interface Vlan-interface72
+ ip address 192.168.72.3 255.255.255.0
+#
+interface GigabitEthernet1/0/1
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/2
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/3
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/4
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/5
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/6
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/7
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/8
+ port access vlan 73
+ poe enable
+#
+interface GigabitEthernet1/0/9
+ port link-type trunk
+ port trunk permit vlan all
+#
+interface GigabitEthernet1/0/10
+#
+ ip route-static 0.0.0.0 0.0.0.0 192.168.72.1
+#
+ undo info-center logfile enable
+#
+ load xml-configuration
+#
+user-interface aux 0
+user-interface vty 0 15
+ authentication-mode scheme
+#
+return
+

@@ -6,6 +6,7 @@ from multiprocessing import Pool, cpu_count
 from netmiko import Netmiko
 from netmiko.exceptions import NetMikoTimeoutException, NetMikoAuthenticationException
 from beilu_devices import devices
+from mail import send_backup_report
 # ===================== 多台华为设备配置信息 =====================
 # devices = [
 #     {
@@ -40,6 +41,10 @@ from beilu_devices import devices
 #     #     'device_type': 'huawei',  # 华为SSH
 #     # }
 # ]
+
+# ===================== 重试配置 =====================
+MAX_RETRIES = 2      # 失败后最多重试次数（不含首次，即最多共 3 次尝试）
+RETRY_DELAY = 3      # 重试前等待秒数
 
 
 # ===================== 备份目录（当前目录下的 backups） =====================
@@ -118,15 +123,22 @@ def execute_huawei_commands(device):
 def process_single_device(device):
     """
     单设备处理入口：执行命令并在成功时保存到 backups 目录
+    失败时自动重试 MAX_RETRIES 次，每次重试前等待 RETRY_DELAY 秒
     供多进程 Pool 调用
     """
-    dev_result = execute_huawei_commands(device)
-    if dev_result is not None:
-        save_result_to_file(device['host'], dev_result)
-        return True
-    else:
-        print(f"❌ 设备 {device['host']} 执行失败，不保存文件")
-        return False
+    device_ip = device['host']
+    for attempt in range(MAX_RETRIES + 1):
+        if attempt > 0:
+            print(f"🔄 设备 {device_ip} 第 {attempt + 1} 次尝试（重试 {attempt}/{MAX_RETRIES}）...")
+            time.sleep(RETRY_DELAY)
+
+        dev_result = execute_huawei_commands(device)
+        if dev_result is not None:
+            save_result_to_file(device_ip, dev_result)
+            return True
+
+    print(f"❌ 设备 {device_ip} 执行失败（已重试 {MAX_RETRIES} 次），不保存文件")
+    return False
 
 
 # ===================== 主程序入口 =====================
@@ -146,4 +158,15 @@ if __name__ == "__main__":
         results = pool.map(process_single_device, devices)
 
     success_count = sum(1 for r in results if r)
+    failed_devices = [dev['host'] for dev, r in zip(devices, results) if not r]
+
     print(f"\n🎉 所有华为设备处理完成！成功：{success_count}/{len(devices)}")
+
+    # 发送备份结果邮件
+    send_backup_report(
+        to_email="liyq@beilu.com.cn",
+        success_count=success_count,
+        total_count=len(devices),
+        failed_devices=failed_devices,
+        backup_dir=os.path.abspath(backup_dir),
+    )
